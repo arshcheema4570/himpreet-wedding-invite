@@ -13,20 +13,20 @@
 <style>
   :root{
     --paper:#fffaf0;
-    --cream:#fdf3df;
-    --soft:#edf3e4;
-    --sage:#7d9b76;
-    --sage-deep:#4a6b4f;
-    --eucalyptus:#9db8a4;
-    --forest:#2e4034;
-    --ink:#2e4034;
-    --muted:#66755f;
+    --cream:#f8eedb;
+    --soft:#f3e9d7;
+    --sage:#c4a882;
+    --sage-deep:#8a6d4b;
+    --eucalyptus:#d6c2a3;
+    --forest:#4a3826;
+    --ink:#4a3826;
+    --muted:#8a7a63;
     --terracotta:#c1653a;
     --clay:#a94f2e;
     --marigold:#d9a441;
     --gold:#b08d4f;
-    --line:rgba(125,155,118,.5);
-    --line-soft:#dbe4cc;
+    --line:rgba(176,141,79,.5);
+    --line-soft:#e6d9c3;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -35,12 +35,12 @@
     font-family:"Jost",system-ui,sans-serif;
     font-weight:300;
     color:var(--ink);
-    background:#e6edda;
+    background:#ede2d0;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
   button,a.btn{min-height:48px}
   .sheet{max-width:760px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden}
-  @media(min-width:860px){.sheet{margin:32px auto;border:1px solid var(--line-soft);border-radius:6px;box-shadow:0 24px 60px rgba(46,64,52,.16)}}
+  @media(min-width:860px){.sheet{margin:32px auto;border:1px solid var(--line-soft);border-radius:6px;box-shadow:0 24px 60px rgba(74,56,38,.18)}}
 
   .divider{display:flex;align-items:center;gap:16px;justify-content:center;margin:34px auto;max-width:300px}
   .divider::before,.divider::after{content:"";height:1px;flex:1;background:var(--line)}
@@ -53,7 +53,7 @@
   /* ---------- cover ---------- */
   #cover{
     position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(165deg,#f3ecd7 0%,#e3ecd6 55%,#cfdec2 100%);
+    background:linear-gradient(165deg,#f7efdd 0%,#efe3cc 55%,#e2d2b6 100%);
     color:var(--ink);text-align:center;padding:22px;
     transition:opacity .8s ease, visibility .8s;
   }
@@ -72,7 +72,7 @@
     width:78px;height:78px;margin:0 auto 14px;border:1px solid var(--marigold);border-radius:50%;
     background:var(--sage-deep);color:#fffaf0;
     display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:1.4rem;
-    box-shadow:0 0 0 5px rgba(157,184,164,.35);
+    box-shadow:0 0 0 5px rgba(214,194,163,.45);
   }
   .cover-date{letter-spacing:.34em;text-transform:uppercase;font-size:.78rem;color:var(--sage-deep);font-weight:500;margin-top:16px}
   #openBtn{
@@ -158,7 +158,7 @@
     border-top:4px solid var(--sage);border-radius:12px;
     background:#fffdf7;padding:36px 28px 32px;text-align:center;
     display:flex;flex-direction:column;justify-content:center;
-    box-shadow:0 14px 30px rgba(74,107,79,.10);
+    box-shadow:0 14px 30px rgba(138,109,75,.12);
   }
   .card:nth-child(2){border-top-color:var(--marigold)}
   .card:nth-child(3){border-top-color:var(--terracotta)}
@@ -182,7 +182,7 @@
   }
   .nav-btn:hover{background:var(--sage-deep);color:#fffaf0}
   .dots{display:flex;gap:9px}
-  .dot{width:8px;height:8px;border-radius:50%;background:#cdd9bd;border:0;padding:0;min-height:8px;cursor:pointer}
+  .dot{width:8px;height:8px;border-radius:50%;background:#dcc9a8;border:0;padding:0;min-height:8px;cursor:pointer}
   .dot.on{background:var(--terracotta)}
   .swipe-hint{text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;margin-top:16px}
 
@@ -190,7 +190,7 @@
   .venues{background:var(--soft)}
   .venue-grid{display:grid;gap:16px;margin-top:34px}
   @media(min-width:680px){.venue-grid{grid-template-columns:1fr 1fr}}
-  .venue{border:1px solid var(--line-soft);border-radius:12px;padding:32px 24px;background:#fffdf7;text-align:center;box-shadow:0 14px 30px rgba(74,107,79,.08)}
+  .venue{border:1px solid var(--line-soft);border-radius:12px;padding:32px 24px;background:#fffdf7;text-align:center;box-shadow:0 14px 30px rgba(138,109,75,.10)}
   .venue h3{font-size:1.55rem;margin-top:10px}
   .venue .tag{letter-spacing:.28em;text-transform:uppercase;font-size:.66rem;font-weight:500;color:var(--terracotta);margin:0}
   .venue:last-child .tag{color:var(--sage-deep)}
@@ -211,11 +211,11 @@
   .rsvp .sprig{margin-bottom:24px}
   .rsvp .kicker{color:var(--marigold)}
   .rsvp h2{font-size:clamp(1.9rem,7.5vw,2.7rem);margin-top:12px;color:#fffaf0}
-  .rsvp p{color:#cfdec2;line-height:1.9;max-width:480px;margin:16px auto 0}
+  .rsvp p{color:#e6d9c3;line-height:1.9;max-width:480px;margin:16px auto 0}
   .rsvp .family{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:600;color:#fffaf0;margin-top:26px}
   .rsvp .phone{letter-spacing:.16em;margin-top:4px;color:var(--marigold)}
   .rsvp-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px}
-  .rsvp .btn{border-color:#cfdec2;color:#f3ecd7}
+  .rsvp .btn{border-color:#e6d9c3;color:#f3ecd7}
   .rsvp .btn:hover{background:#f3ecd7;color:var(--forest)}
   .rsvp .btn.gold{background:var(--terracotta);border-color:var(--terracotta);color:#fffaf0}
   .rsvp .btn.gold:hover{background:var(--marigold);border-color:var(--marigold);color:var(--forest)}
@@ -235,11 +235,11 @@
 <div id="cover" role="dialog" aria-label="Wedding invitation cover">
   <div class="cover-inner">
     <svg class="sprig" viewBox="0 0 132 36" fill="none" aria-hidden="true">
-        <path d="M6 22C36 10 96 10 126 22" stroke="#7d9b76" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M28 17c-6-8-2-14 4-16 2 6-1 13-4 16Z" fill="#9db8a4"/>
-        <path d="M48 13c-4-9 1-15 7-16 1 7-3 13-7 16Z" fill="#7d9b76"/>
-        <path d="M104 17c6-8 2-14-4-16-2 6 1 13 4 16Z" fill="#9db8a4"/>
-        <path d="M84 13c4-9-1-15-7-16-1 7 3 13 7 16Z" fill="#7d9b76"/>
+        <path d="M6 22C36 10 96 10 126 22" stroke="#b89a6f" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M28 17c-6-8-2-14 4-16 2 6-1 13-4 16Z" fill="#d6c2a3"/>
+        <path d="M48 13c-4-9 1-15 7-16 1 7-3 13-7 16Z" fill="#c4a882"/>
+        <path d="M104 17c6-8 2-14-4-16-2 6 1 13 4 16Z" fill="#d6c2a3"/>
+        <path d="M84 13c4-9-1-15-7-16-1 7 3 13 7 16Z" fill="#c4a882"/>
         <circle cx="66" cy="14" r="5" fill="#d9a441"/>
         <circle cx="66" cy="14" r="2" fill="#c1653a"/>
         <circle cx="38" cy="22" r="2.6" fill="#c1653a"/>
@@ -259,11 +259,11 @@
     <!-- ======= HERO ======= -->
     <section class="hero">
       <svg class="sprig" viewBox="0 0 132 36" fill="none" aria-hidden="true">
-        <path d="M6 22C36 10 96 10 126 22" stroke="#7d9b76" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M28 17c-6-8-2-14 4-16 2 6-1 13-4 16Z" fill="#9db8a4"/>
-        <path d="M48 13c-4-9 1-15 7-16 1 7-3 13-7 16Z" fill="#7d9b76"/>
-        <path d="M104 17c6-8 2-14-4-16-2 6 1 13 4 16Z" fill="#9db8a4"/>
-        <path d="M84 13c4-9-1-15-7-16-1 7 3 13 7 16Z" fill="#7d9b76"/>
+        <path d="M6 22C36 10 96 10 126 22" stroke="#b89a6f" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M28 17c-6-8-2-14 4-16 2 6-1 13-4 16Z" fill="#d6c2a3"/>
+        <path d="M48 13c-4-9 1-15 7-16 1 7-3 13-7 16Z" fill="#c4a882"/>
+        <path d="M104 17c6-8 2-14-4-16-2 6 1 13 4 16Z" fill="#d6c2a3"/>
+        <path d="M84 13c4-9-1-15-7-16-1 7 3 13 7 16Z" fill="#c4a882"/>
         <circle cx="66" cy="14" r="5" fill="#d9a441"/>
         <circle cx="66" cy="14" r="2" fill="#c1653a"/>
         <circle cx="38" cy="22" r="2.6" fill="#c1653a"/>
@@ -402,11 +402,11 @@
     <!-- ======= RSVP ======= -->
     <section class="rsvp" aria-label="RSVP">
       <svg class="sprig" viewBox="0 0 132 36" fill="none" aria-hidden="true">
-        <path d="M6 22C36 10 96 10 126 22" stroke="#7d9b76" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M28 17c-6-8-2-14 4-16 2 6-1 13-4 16Z" fill="#9db8a4"/>
-        <path d="M48 13c-4-9 1-15 7-16 1 7-3 13-7 16Z" fill="#7d9b76"/>
-        <path d="M104 17c6-8 2-14-4-16-2 6 1 13 4 16Z" fill="#9db8a4"/>
-        <path d="M84 13c4-9-1-15-7-16-1 7 3 13 7 16Z" fill="#7d9b76"/>
+        <path d="M6 22C36 10 96 10 126 22" stroke="#b89a6f" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M28 17c-6-8-2-14 4-16 2 6-1 13-4 16Z" fill="#d6c2a3"/>
+        <path d="M48 13c-4-9 1-15 7-16 1 7-3 13-7 16Z" fill="#c4a882"/>
+        <path d="M104 17c6-8 2-14-4-16-2 6 1 13 4 16Z" fill="#d6c2a3"/>
+        <path d="M84 13c4-9-1-15-7-16-1 7 3 13 7 16Z" fill="#c4a882"/>
         <circle cx="66" cy="14" r="5" fill="#d9a441"/>
         <circle cx="66" cy="14" r="2" fill="#c1653a"/>
         <circle cx="38" cy="22" r="2.6" fill="#c1653a"/>
