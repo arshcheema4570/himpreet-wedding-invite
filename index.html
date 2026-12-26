@@ -12,13 +12,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Noto+Serif+Gurmukhi:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#fdfcfa;
-    --soft:#f6f2ea;
-    --ink:#26221e;
-    --muted:#857a6e;
-    --gold:#a98f5f;
-    --line:rgba(169,143,95,.38);
-    --line-soft:#e7dfd0;
+    --paper:#fffaf0;
+    --cream:#fdf3df;
+    --soft:#edf3e4;
+    --sage:#7d9b76;
+    --sage-deep:#4a6b4f;
+    --eucalyptus:#9db8a4;
+    --forest:#2e4034;
+    --ink:#2e4034;
+    --muted:#66755f;
+    --terracotta:#c1653a;
+    --clay:#a94f2e;
+    --marigold:#d9a441;
+    --gold:#b08d4f;
+    --line:rgba(125,155,118,.5);
+    --line-soft:#dbe4cc;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -27,101 +35,116 @@
     font-family:"Jost",system-ui,sans-serif;
     font-weight:300;
     color:var(--ink);
-    background:#f4f1ea;
+    background:#e6edda;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
   button,a.btn{min-height:48px}
-  .sheet{max-width:760px;margin:0 auto;background:var(--paper);position:relative}
-  @media(min-width:860px){.sheet{margin:32px auto;border:1px solid var(--line-soft)}}
+  .sheet{max-width:760px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden}
+  @media(min-width:860px){.sheet{margin:32px auto;border:1px solid var(--line-soft);border-radius:6px;box-shadow:0 24px 60px rgba(46,64,52,.16)}}
 
   .divider{display:flex;align-items:center;gap:16px;justify-content:center;margin:34px auto;max-width:300px}
   .divider::before,.divider::after{content:"";height:1px;flex:1;background:var(--line)}
-  .divider svg{width:20px;height:20px;color:var(--gold);flex:none}
-  .kicker{letter-spacing:.34em;text-transform:uppercase;font-size:.68rem;font-weight:500;color:var(--gold);text-align:center;margin:0}
-  h1,h2,h3{font-family:"Cormorant Garamond",serif;margin:0;font-weight:600}
+  .divider svg{width:22px;height:22px;color:var(--sage-deep);flex:none}
+  .kicker{letter-spacing:.34em;text-transform:uppercase;font-size:.68rem;font-weight:500;color:var(--terracotta);text-align:center;margin:0}
+  h1,h2,h3{font-family:"Cormorant Garamond",serif;margin:0;font-weight:600;color:var(--forest)}
   .punjabi{font-family:"Noto Serif Gurmukhi",serif}
+  .sprig{display:block;width:132px;height:auto;margin:0 auto}
 
   /* ---------- cover ---------- */
   #cover{
     position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
-    background:var(--paper);color:var(--ink);text-align:center;padding:22px;
+    background:linear-gradient(165deg,#f3ecd7 0%,#e3ecd6 55%,#cfdec2 100%);
+    color:var(--ink);text-align:center;padding:22px;
     transition:opacity .8s ease, visibility .8s;
   }
   #cover.open{opacity:0;visibility:hidden;pointer-events:none}
   .cover-inner{
-    border:1px solid var(--line);padding:clamp(38px,8vw,64px) clamp(24px,7vw,64px);
+    background:rgba(255,250,240,.92);
+    border:1px solid var(--sage);outline:1px solid rgba(176,141,79,.55);outline-offset:7px;
+    border-radius:4px;
+    padding:clamp(34px,7vw,56px) clamp(24px,7vw,60px);
     max-width:540px;width:100%;
   }
+  .cover-inner .sprig{margin-bottom:18px}
   .cover-names{font-size:clamp(2.5rem,10vw,4rem);line-height:1.08;margin:20px 0 6px}
-  .cover-names .amp{display:block;font-style:italic;font-weight:500;font-size:.5em;color:var(--gold);margin:6px 0}
+  .cover-names .amp{display:block;font-style:italic;font-weight:500;font-size:.5em;color:var(--terracotta);margin:6px 0}
   .monogram{
-    width:78px;height:78px;margin:0 auto 10px;border:1px solid var(--line);border-radius:50%;
-    display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:1.4rem;color:var(--gold);
+    width:78px;height:78px;margin:0 auto 14px;border:1px solid var(--marigold);border-radius:50%;
+    background:var(--sage-deep);color:#fffaf0;
+    display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:1.4rem;
+    box-shadow:0 0 0 5px rgba(157,184,164,.35);
   }
-  .cover-date{letter-spacing:.34em;text-transform:uppercase;font-size:.78rem;color:var(--muted);margin-top:16px}
+  .cover-date{letter-spacing:.34em;text-transform:uppercase;font-size:.78rem;color:var(--sage-deep);font-weight:500;margin-top:16px}
   #openBtn{
-    margin-top:36px;background:transparent;color:var(--ink);border:1px solid var(--ink);
+    margin-top:34px;background:var(--terracotta);color:#fffaf0;border:1px solid var(--terracotta);
     font-family:"Jost",sans-serif;font-weight:500;letter-spacing:.24em;text-transform:uppercase;font-size:.78rem;
-    padding:15px 36px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s;
+    padding:15px 36px;border-radius:999px;cursor:pointer;transition:background .3s,border-color .3s;
   }
-  #openBtn:hover{background:var(--ink);color:var(--paper)}
+  #openBtn:hover{background:var(--sage-deep);border-color:var(--sage-deep)}
   .cover-hint{margin-top:14px;font-size:.85rem;color:var(--muted);letter-spacing:.08em}
 
   /* ---------- hero ---------- */
   section{position:relative;padding:clamp(48px,9vw,80px) clamp(24px,7vw,64px)}
-  .hero{text-align:center;padding-top:clamp(56px,10vw,88px)}
-  .ik-onkar{font-size:clamp(1.4rem,5vw,1.8rem);color:var(--gold);font-weight:600;margin:0}
-  .verse{font-size:clamp(1rem,4vw,1.15rem);line-height:2;color:var(--muted);margin:18px auto 0;max-width:520px}
+  .hero{text-align:center;padding-top:clamp(52px,10vw,80px);background:linear-gradient(180deg,var(--cream) 0%,var(--paper) 78%)}
+  .hero .sprig{margin-bottom:26px}
+  .ik-onkar{font-size:clamp(1.4rem,5vw,1.8rem);color:var(--terracotta);font-weight:600;margin:0}
+  .verse{font-size:clamp(1rem,4vw,1.15rem);line-height:2;color:var(--sage-deep);margin:18px auto 0;max-width:520px}
   .blessings{margin-top:8px;font-size:1rem;line-height:1.85;color:var(--muted)}
-  .blessings strong{color:var(--ink);font-weight:500}
-  .hosts{font-family:"Cormorant Garamond",serif;font-size:clamp(1.5rem,6vw,2rem);font-weight:600;line-height:1.35;margin-top:14px}
+  .blessings strong{color:var(--forest);font-weight:500}
+  .hosts{font-family:"Cormorant Garamond",serif;font-size:clamp(1.5rem,6vw,2rem);font-weight:600;line-height:1.35;margin-top:14px;color:var(--forest)}
   .invite-line{max-width:500px;margin:18px auto 0;line-height:1.9;color:var(--muted);font-size:1rem}
-  .arch{margin:44px auto 0;max-width:560px}
-  .arch .kicker{margin-bottom:16px}
+  .arch{
+    margin:44px auto 0;max-width:560px;background:var(--soft);
+    border:1px solid var(--line);border-radius:280px 280px 14px 14px;
+    padding:clamp(40px,8vw,58px) clamp(22px,6vw,44px) clamp(34px,7vw,46px);
+  }
+  .arch .kicker{margin-bottom:16px;color:var(--sage-deep)}
   .couple{font-size:clamp(2.4rem,10vw,3.8rem);line-height:1.1}
-  .couple .amp{display:block;font-style:italic;font-weight:500;font-size:.48em;color:var(--gold);margin:8px 0}
+  .couple .amp{display:block;font-style:italic;font-weight:500;font-size:.48em;color:var(--terracotta);margin:8px 0}
   .bride-parents{margin-top:22px;color:var(--muted);line-height:1.85;font-size:.98rem}
-  .bride-parents strong{color:var(--ink);font-weight:500}
+  .bride-parents strong{color:var(--forest);font-weight:500}
 
   /* ---------- date reveal ---------- */
-  .reveal{text-align:center;padding-top:8px}
+  .reveal{text-align:center;background:var(--paper)}
   .seal-wrap{position:relative;max-width:500px;margin:28px auto 0}
   #sealBtn{
-    width:100%;cursor:pointer;border:1px solid var(--line);border-radius:4px;color:var(--ink);
-    background:#fff;padding:38px 22px 34px;font-family:"Jost",sans-serif;font-weight:300;
-    transition:opacity .6s ease;
+    width:100%;cursor:pointer;border:1px solid var(--line);border-radius:10px;color:var(--ink);
+    background:linear-gradient(160deg,#fffdf6,var(--cream));padding:38px 22px 34px;
+    font-family:"Jost",sans-serif;font-weight:300;transition:opacity .6s ease;
   }
   .wax{
-    width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
-    border:1px solid var(--gold);color:var(--gold);
+    width:78px;height:78px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
+    background:var(--terracotta);border:1px solid var(--clay);color:#fffaf0;
+    box-shadow:0 0 0 5px rgba(217,164,65,.35),0 10px 22px rgba(169,79,46,.28);
     font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:600;
   }
-  #sealBtn .seal-title{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:600;display:block}
-  #sealBtn .seal-sub{display:block;margin-top:10px;letter-spacing:.28em;text-transform:uppercase;font-size:.68rem;color:var(--muted)}
+  #sealBtn .seal-title{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:600;display:block;color:var(--forest)}
+  #sealBtn .seal-sub{display:block;margin-top:10px;letter-spacing:.28em;text-transform:uppercase;font-size:.68rem;color:var(--terracotta);font-weight:500}
   .revealed-date{
     position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;
-    border:1px solid var(--line);border-radius:4px;background:#fff;padding:24px;
+    border:1px solid var(--sage);border-radius:10px;background:var(--soft);padding:24px;
     opacity:0;pointer-events:none;transition:opacity .7s ease .15s;
   }
   .seal-wrap.done #sealBtn{opacity:0;pointer-events:none}
   .seal-wrap.done .revealed-date{opacity:1;pointer-events:auto}
-  .revealed-date .day{letter-spacing:.34em;text-transform:uppercase;font-size:.72rem;color:var(--gold);font-weight:500}
-  .revealed-date .date{font-family:"Cormorant Garamond",serif;font-size:clamp(2.1rem,9vw,3.2rem);font-weight:600;line-height:1.1}
-  .revealed-date .sub{color:var(--muted)}
+  .revealed-date .day{letter-spacing:.34em;text-transform:uppercase;font-size:.72rem;color:var(--terracotta);font-weight:500}
+  .revealed-date .date{font-family:"Cormorant Garamond",serif;font-size:clamp(2.1rem,9vw,3.2rem);font-weight:600;line-height:1.1;color:var(--forest)}
+  .revealed-date .sub{color:var(--sage-deep)}
 
   /* ---------- countdown ---------- */
-  .countdown{text-align:center;padding-top:8px}
+  .countdown{text-align:center;padding-top:8px;background:var(--paper)}
   .count-grid{
     display:grid;grid-template-columns:repeat(4,1fr);max-width:540px;margin:30px auto 0;
-    border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   }
   .count-cell{padding:22px 4px 18px}
   .count-cell + .count-cell{border-left:1px solid var(--line-soft)}
-  .count-num{font-family:"Cormorant Garamond",serif;font-size:clamp(1.9rem,8vw,2.8rem);font-weight:600;line-height:1}
-  .count-lab{margin-top:8px;letter-spacing:.26em;text-transform:uppercase;font-size:.62rem;color:var(--muted)}
+  .count-num{font-family:"Cormorant Garamond",serif;font-size:clamp(1.9rem,8vw,2.8rem);font-weight:600;line-height:1;color:var(--forest)}
+  .count-lab{margin-top:8px;letter-spacing:.26em;text-transform:uppercase;font-size:.62rem;color:var(--terracotta);font-weight:500}
   .count-note{margin-top:18px;color:var(--muted);font-size:.95rem}
 
   /* ---------- function cards ---------- */
+  .functions{background:linear-gradient(180deg,var(--cream),#fbf0da)}
   .sec-title{text-align:center;font-size:clamp(1.9rem,7.5vw,2.7rem);margin-top:12px}
   .sec-sub{text-align:center;color:var(--muted);margin:12px auto 0;max-width:460px;line-height:1.8}
   .carousel{margin-top:34px}
@@ -131,58 +154,74 @@
   }
   .track::-webkit-scrollbar{display:none}
   .card{
-    flex:0 0 min(86%,420px);scroll-snap-align:center;border:1px solid var(--line-soft);border-radius:4px;
-    background:#fff;padding:36px 28px 32px;text-align:center;
+    flex:0 0 min(86%,420px);scroll-snap-align:center;border:1px solid var(--line-soft);
+    border-top:4px solid var(--sage);border-radius:12px;
+    background:#fffdf7;padding:36px 28px 32px;text-align:center;
     display:flex;flex-direction:column;justify-content:center;
+    box-shadow:0 14px 30px rgba(74,107,79,.10);
   }
-  .card .icon{width:44px;height:44px;margin:0 auto 16px;color:var(--gold)}
-  .card .when{letter-spacing:.28em;text-transform:uppercase;font-size:.68rem;font-weight:500;color:var(--gold);margin:0}
+  .card:nth-child(2){border-top-color:var(--marigold)}
+  .card:nth-child(3){border-top-color:var(--terracotta)}
+  .card:nth-child(4){border-top-color:var(--sage-deep)}
+  .card .icon{width:44px;height:44px;margin:0 auto 16px;color:var(--sage-deep)}
+  .card:nth-child(2) .icon{color:#b9832e}
+  .card:nth-child(3) .icon{color:var(--terracotta)}
+  .card .when{letter-spacing:.28em;text-transform:uppercase;font-size:.68rem;font-weight:500;color:var(--terracotta);margin:0}
   .card h3{font-size:1.75rem;margin:10px 0 4px;line-height:1.2}
-  .card .time{font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-style:italic;color:var(--muted);margin:0}
+  .card .time{font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-style:italic;color:var(--sage-deep);margin:0}
   .card p{color:var(--muted);line-height:1.85;margin:14px 0 0;font-size:.98rem}
   .card .timeline{text-align:left;margin:18px auto 0;max-width:320px;width:100%}
   .card .timeline div{display:flex;justify-content:space-between;gap:16px;padding:10px 2px;border-bottom:1px solid var(--line-soft)}
   .card .timeline div:last-child{border-bottom:0}
-  .card .timeline b{font-weight:400}
-  .card .timeline span{color:var(--gold);font-weight:500;white-space:nowrap}
+  .card .timeline b{font-weight:400;color:var(--forest)}
+  .card .timeline span{color:var(--terracotta);font-weight:500;white-space:nowrap}
   .carousel-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
   .nav-btn{
-    width:48px;height:48px;border-radius:50%;border:1px solid var(--line-soft);background:#fff;
-    color:var(--ink);font-size:1.25rem;cursor:pointer;display:grid;place-items:center;line-height:1;
+    width:48px;height:48px;border-radius:50%;border:1px solid var(--sage);background:#fffdf7;
+    color:var(--sage-deep);font-size:1.25rem;cursor:pointer;display:grid;place-items:center;line-height:1;
   }
+  .nav-btn:hover{background:var(--sage-deep);color:#fffaf0}
   .dots{display:flex;gap:9px}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--line-soft);border:0;padding:0;min-height:8px;cursor:pointer}
-  .dot.on{background:var(--gold)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#cdd9bd;border:0;padding:0;min-height:8px;cursor:pointer}
+  .dot.on{background:var(--terracotta)}
   .swipe-hint{text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;margin-top:16px}
 
   /* ---------- venues ---------- */
+  .venues{background:var(--soft)}
   .venue-grid{display:grid;gap:16px;margin-top:34px}
   @media(min-width:680px){.venue-grid{grid-template-columns:1fr 1fr}}
-  .venue{border:1px solid var(--line-soft);border-radius:4px;padding:32px 24px;background:#fff;text-align:center}
+  .venue{border:1px solid var(--line-soft);border-radius:12px;padding:32px 24px;background:#fffdf7;text-align:center;box-shadow:0 14px 30px rgba(74,107,79,.08)}
   .venue h3{font-size:1.55rem;margin-top:10px}
-  .venue .tag{letter-spacing:.28em;text-transform:uppercase;font-size:.66rem;font-weight:500;color:var(--gold);margin:0}
+  .venue .tag{letter-spacing:.28em;text-transform:uppercase;font-size:.66rem;font-weight:500;color:var(--terracotta);margin:0}
+  .venue:last-child .tag{color:var(--sage-deep)}
   .venue address{font-style:normal;color:var(--muted);line-height:1.9;margin:14px 0 24px}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;cursor:pointer;
     border-radius:999px;padding:13px 28px;font-family:"Jost",sans-serif;font-weight:500;font-size:.85rem;
-    letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);
-    color:var(--ink);background:transparent;transition:background .3s,color .3s;
+    letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--sage-deep);
+    color:var(--sage-deep);background:transparent;transition:background .3s,color .3s,border-color .3s;
   }
-  .btn:hover{background:var(--ink);color:var(--paper)}
-  .btn.solid,.btn.gold{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  .btn.solid:hover,.btn.gold:hover{background:transparent;color:var(--ink)}
+  .btn:hover{background:var(--sage-deep);color:#fffaf0}
+  .btn.solid,.btn.gold{background:var(--terracotta);color:#fffaf0;border-color:var(--terracotta)}
+  .btn.solid:hover,.btn.gold:hover{background:var(--clay);border-color:var(--clay);color:#fffaf0}
   .btn svg{width:18px;height:18px;flex:none}
 
   /* ---------- rsvp / closing ---------- */
-  .rsvp{text-align:center;border-top:1px solid var(--line-soft);padding-bottom:72px}
-  .rsvp h2{font-size:clamp(1.9rem,7.5vw,2.7rem);margin-top:12px}
-  .rsvp p{color:var(--muted);line-height:1.9;max-width:480px;margin:16px auto 0}
-  .rsvp .family{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:600;color:var(--ink);margin-top:26px}
-  .rsvp .phone{letter-spacing:.16em;margin-top:4px}
+  .rsvp{text-align:center;background:var(--forest);color:#f3ecd7;padding-bottom:72px}
+  .rsvp .sprig{margin-bottom:24px}
+  .rsvp .kicker{color:var(--marigold)}
+  .rsvp h2{font-size:clamp(1.9rem,7.5vw,2.7rem);margin-top:12px;color:#fffaf0}
+  .rsvp p{color:#cfdec2;line-height:1.9;max-width:480px;margin:16px auto 0}
+  .rsvp .family{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:600;color:#fffaf0;margin-top:26px}
+  .rsvp .phone{letter-spacing:.16em;margin-top:4px;color:var(--marigold)}
   .rsvp-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px}
+  .rsvp .btn{border-color:#cfdec2;color:#f3ecd7}
+  .rsvp .btn:hover{background:#f3ecd7;color:var(--forest)}
+  .rsvp .btn.gold{background:var(--terracotta);border-color:var(--terracotta);color:#fffaf0}
+  .rsvp .btn.gold:hover{background:var(--marigold);border-color:var(--marigold);color:var(--forest)}
   .abhilashi{margin-top:44px;font-size:.95rem;line-height:1.9}
-  .abhilashi strong{color:var(--gold);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
-  .closing-names{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.45rem;color:var(--ink);margin-top:28px}
+  .abhilashi strong{color:var(--marigold);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  .closing-names{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.45rem;color:#fffaf0;margin-top:28px}
 
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -195,6 +234,17 @@
 <!-- ======= TAP-TO-OPEN COVER ======= -->
 <div id="cover" role="dialog" aria-label="Wedding invitation cover">
   <div class="cover-inner">
+    <svg class="sprig" viewBox="0 0 132 36" fill="none" aria-hidden="true">
+        <path d="M6 22C36 10 96 10 126 22" stroke="#7d9b76" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M28 17c-6-8-2-14 4-16 2 6-1 13-4 16Z" fill="#9db8a4"/>
+        <path d="M48 13c-4-9 1-15 7-16 1 7-3 13-7 16Z" fill="#7d9b76"/>
+        <path d="M104 17c6-8 2-14-4-16-2 6 1 13 4 16Z" fill="#9db8a4"/>
+        <path d="M84 13c4-9-1-15-7-16-1 7 3 13 7 16Z" fill="#7d9b76"/>
+        <circle cx="66" cy="14" r="5" fill="#d9a441"/>
+        <circle cx="66" cy="14" r="2" fill="#c1653a"/>
+        <circle cx="38" cy="22" r="2.6" fill="#c1653a"/>
+        <circle cx="94" cy="22" r="2.6" fill="#c1653a"/>
+      </svg>
     <div class="monogram" aria-hidden="true">H&nbsp;&amp;&nbsp;H</div>
     <p class="kicker">The Bhatti Family Invites You</p>
     <h1 class="cover-names">Himpreet<span class="amp">&amp;</span>Harmandeep</h1>
@@ -208,15 +258,24 @@
 
     <!-- ======= HERO ======= -->
     <section class="hero">
+      <svg class="sprig" viewBox="0 0 132 36" fill="none" aria-hidden="true">
+        <path d="M6 22C36 10 96 10 126 22" stroke="#7d9b76" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M28 17c-6-8-2-14 4-16 2 6-1 13-4 16Z" fill="#9db8a4"/>
+        <path d="M48 13c-4-9 1-15 7-16 1 7-3 13-7 16Z" fill="#7d9b76"/>
+        <path d="M104 17c6-8 2-14-4-16-2 6 1 13 4 16Z" fill="#9db8a4"/>
+        <path d="M84 13c4-9-1-15-7-16-1 7 3 13 7 16Z" fill="#7d9b76"/>
+        <circle cx="66" cy="14" r="5" fill="#d9a441"/>
+        <circle cx="66" cy="14" r="2" fill="#c1653a"/>
+        <circle cx="38" cy="22" r="2.6" fill="#c1653a"/>
+        <circle cx="94" cy="22" r="2.6" fill="#c1653a"/>
+      </svg>
       <p class="ik-onkar punjabi" lang="pa">ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥</p>
       <p class="verse punjabi" lang="pa">
         ਸਤਿਗੁਰ ਦਾਤੇ ਕਾਜ ਰਚਾਇਆ, ਆਪਣੀ ਮਿਹਰ ਕਰਾਈ ।<br>
         ਦਾਸਾਂ ਕਾਰਜ ਆਪ ਸਵਾਰੇ, ਇਹ ਉਸਦੀ ਵਡਿਆਈ ॥
       </p>
 
-      <div class="divider" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21c-4-4.5-7-7.6-7-11a7 7 0 0 1 14 0c0 3.4-3 6.5-7 11Z" stroke-width="1.4"/><circle cx="12" cy="10" r="2.4" fill="currentColor" stroke="none"/></svg>
-      </div>
+      <div class="divider" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c0-6 1-11 6-16-1 7-2 12-6 16Zm0 0c0-5-1-9-5-13 0 6 1 10 5 13Z" fill="currentColor" opacity=".85"/><path d="M12 21v-9" stroke="#c1653a" stroke-width="1.4" stroke-linecap="round"/></svg></div>
 
       <p class="blessings">With the blessings of<br>
         <strong>Late Sardarni Darshan Kaur</strong> &amp; <strong>Late S. Avtar Singh</strong>
@@ -315,7 +374,7 @@
     </section>
 
     <!-- ======= VENUES ======= -->
-    <section aria-label="Venues and directions">
+    <section class="venues" aria-label="Venues and directions">
       <p class="kicker">Where</p>
       <h2 class="sec-title">Venues &amp; Directions</h2>
       <div class="venue-grid">
@@ -342,6 +401,17 @@
 
     <!-- ======= RSVP ======= -->
     <section class="rsvp" aria-label="RSVP">
+      <svg class="sprig" viewBox="0 0 132 36" fill="none" aria-hidden="true">
+        <path d="M6 22C36 10 96 10 126 22" stroke="#7d9b76" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M28 17c-6-8-2-14 4-16 2 6-1 13-4 16Z" fill="#9db8a4"/>
+        <path d="M48 13c-4-9 1-15 7-16 1 7-3 13-7 16Z" fill="#7d9b76"/>
+        <path d="M104 17c6-8 2-14-4-16-2 6 1 13 4 16Z" fill="#9db8a4"/>
+        <path d="M84 13c4-9-1-15-7-16-1 7 3 13 7 16Z" fill="#7d9b76"/>
+        <circle cx="66" cy="14" r="5" fill="#d9a441"/>
+        <circle cx="66" cy="14" r="2" fill="#c1653a"/>
+        <circle cx="38" cy="22" r="2.6" fill="#c1653a"/>
+        <circle cx="94" cy="22" r="2.6" fill="#c1653a"/>
+      </svg>
       <p class="kicker">RSVP</p>
       <h2>We Await Your Darshan</h2>
       <p>Your presence, with family, will grace this auspicious occasion. Kindly let us know you are coming.</p>
