@@ -255,6 +255,17 @@
     border:1px solid rgba(255,255,255,.5);
     box-shadow:0 12px 30px rgba(169,79,46,.28),inset 0 1px 0 rgba(255,255,255,.55)}
   .btn.gold{background:rgba(176,141,79,.85)}
+
+  /* Phone-view audit fixes */
+  section{padding-top:56px;padding-bottom:56px;background:transparent}
+  body{background:linear-gradient(160deg,#fdf6e9,#f3e3c8) fixed}
+  .kicker,.tag,.count-note,.venue address,.rsvp p{color:#6b543a}
+  .btn{color:#fff}
+  .btn svg{color:#fff}
+  .card,.venue{background:rgba(255,253,248,.42);box-shadow:0 16px 40px rgba(74,56,38,.10),inset 0 1px 0 rgba(255,255,255,.9)}
+  .hero .arch,.arch{background:rgba(255,253,248,.5);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+  .rsvp .btn{display:flex;width:min(320px,86vw);margin-left:auto;margin-right:auto;justify-content:center;box-sizing:border-box}
+  .hosts,.bride-parents{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -345,7 +356,7 @@
         <div class="count-cell"><div class="count-num" id="cd-m">–</div><div class="count-lab">Minutes</div></div>
         <div class="count-cell"><div class="count-num" id="cd-s">–</div><div class="count-lab">Seconds</div></div>
       </div>
-      <p class="count-note" id="cd-note">Until Tuesday, 19 January 2027 · 7:00 AM IST</p>
+      <p class="count-note" id="cd-note">Until the celebration</p>
     </section>
 
     <!-- ======= FUNCTIONS ======= -->
